@@ -20,7 +20,7 @@ const App = () => {
   //  const url = "https://***** */.onrender.com"
 
   const signup = (userInfo) => {
-    fetch(`${url}/signup`, {
+    return fetch(`${url}/signup`, {
       body: JSON.stringify(userInfo),
       headers: {
         "Content-Type": "application/json",
@@ -40,12 +40,16 @@ const App = () => {
       .then((payload) => {
         localStorage.setItem("user", JSON.stringify(payload))
         setCurrentUser(payload)
+        return payload
       })
-      .catch((error) => console.log("signup errors: ", error))
+      .catch((error) => {
+        console.log("signup errors: ", error)
+        throw error
+      })
   }
 
   const login = (userInfo) => {
-    fetch(`${url}/login`, {
+    return fetch(`${url}/login`, {
       body: JSON.stringify(userInfo),
       headers: {
         "Content-Type": "application/json",
@@ -64,8 +68,12 @@ const App = () => {
       .then((payload) => {
         localStorage.setItem("user", JSON.stringify(payload))
         setCurrentUser(payload)
+        return payload
       })
-      .catch((error) => console.log("login errors: ", error))
+      .catch((error) => {
+        console.log("login errors: ", error)
+        throw error
+      })
   }
 
   const logout = (id) => {
@@ -86,13 +94,13 @@ const App = () => {
 
   return (
     <>
-      <Header />
+      <Header currentUser={currentUser} logout={logout} />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/signin" element={<SignIn login={login} />} />
         <Route path="/signup" element={<SignUp signup={signup} />} />
         <Route path="/routineindex" element={<RoutineIndex />} />
-        <Route path="/routineshow" element={<RoutineShow />} />
+        <Route path="/routineshow/:id" element={<RoutineShow />} />
         <Route path="/routinenew" element={<RoutineNew />} />
         <Route path="/routineedit" element={<RoutineEdit />} />
         <Route path="*" element={<NotFound />} />

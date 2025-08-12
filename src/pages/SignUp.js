@@ -14,8 +14,9 @@ const SignUp = ({ signup }) => {
       "user": { email: data.email, password: data.password, username: data.username }
     }
     signup(userInfo)
+      .then(() => navigate("/"))
+      .catch(() => {})
     e.target.reset()
-    navigate("/")
   }
 
   return (
@@ -33,13 +34,12 @@ const SignUp = ({ signup }) => {
           className='signup-input'
           type="password"
           name="password_confirmation"
-          placeholder="Confirm 
-      password"
+          placeholder="Confirm password"
         />
         <br />
         <input className="submit-form" type='submit' value="Register" />
         <div className="bottom-link">Already have an account?
-          <a href="/login">  <u style={{ textDecoration: "none" }}>Login</u></a>
+          <a href="/signin">  <u style={{ textDecoration: "none" }}>Login</u></a>
         </div>
       </form>
     </div>

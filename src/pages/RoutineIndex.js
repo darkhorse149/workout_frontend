@@ -17,8 +17,8 @@ const RoutineIndex = () => {
 
 
   const handleInputChange = (e) => {
-    const { muscle_group, value } = e.target;
-    setNewRoutine({ ...newRoutine, [muscle_group]: value });
+    const { name, value } = e.target;
+    setNewRoutine({ ...newRoutine, [name]: value });
   };
 
   const handleAddRoutine = () => {
