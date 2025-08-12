@@ -14,7 +14,8 @@ const SignIn = ({ login }) => {
       "user": { email: data.email, password: data.password }
     }
     login(userInfo)
-    navigate("/")
+      .then(() => navigate("/"))
+      .catch(() => {})
     e.target.reset()
   }
 
